@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalkulator Sederhana</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 360px;
+        margin: 40px auto;
+      }
+      label {
+        display: block;
+        margin-bottom: 4px;
+      }
+      input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 12px;
+        box-sizing: border-box;
+      }
+      .tombol {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .tombol button {
+        flex: 1;
+        padding: 10px;
+        font-size: 18px;
+        cursor: pointer;
+      }
+      #hasil {
+        font-size: 20px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Kalkulator Sederhana</h2>
+
+    <label for="angka1">Angka pertama</label>
+    <input type="number" id="angka1" placeholder="Masukkan angka pertama" />
+
+    <label for="angka2">Angka kedua</label>
+    <input type="number" id="angka2" placeholder="Masukkan angka kedua" />
+
+    <div class="tombol">
+      <button onclick="hitung('tambah')">+</button>
+      <button onclick="hitung('kurang')">&minus;</button>
+      <button onclick="hitung('kali')">&times;</button>
+      <button onclick="hitung('bagi')">&divide;</button>
+    </div>
+
+    <p id="hasil">Hasil: -</p>
+
+    <script>
+      function hitung(operasi) {
+        var a = parseFloat(document.getElementById("angka1").value);
+        var b = parseFloat(document.getElementById("angka2").value);
+        var hasil = document.getElementById("hasil");
+
+        if (isNaN(a) || isNaN(b)) {
+          hasil.innerHTML = "Hasil: isi kedua angka terlebih dahulu";
+          return;
+        }
+
+        var nilai;
+        if (operasi === "tambah") {
+          nilai = a + b;
+        } else if (operasi === "kurang") {
+          nilai = a - b;
+        } else if (operasi === "kali") {
+          nilai = a * b;
+        } else if (operasi === "bagi") {
+          if (b === 0) {
+            hasil.innerHTML = "Hasil: tidak dapat dibagi dengan nol";
+            return;
+          }
+          nilai = a / b;
+        }
+
+        hasil.innerHTML = "Hasil: " + nilai;
+      }
+    </script>
+  </body>
+</html>

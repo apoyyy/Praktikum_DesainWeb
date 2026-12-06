@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Media Query - Logo UNS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      .logo-uns {
+        display: none;
+        width: 220px;
+        height: auto;
+      }
+
+      @media screen and (min-width: 1025px) {
+        .logo-uns {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h3>Menampilkan Logo UNS pada Layar Lebar</h3>
+    <img
+      class="logo-uns"
+      src="https://pasca.uns.ac.id/wp-content/uploads/2016/06/cropped-logo-universitas-sebelas-maret-surakarta.png"
+      alt="Logo Universitas Sebelas Maret"
+    />
+  </body>
+</html>
