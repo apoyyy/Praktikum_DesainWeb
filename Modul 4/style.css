@@ -3,6 +3,7 @@ body {
   margin: 0px;
   background: #e1e1e1;
 }
+
 .header {
   background: rgba(0, 0, 0, 0.9);
   padding: 6px 24px;
@@ -14,31 +15,40 @@ body {
   font-size: 24px;
   text-transform: uppercase;
 }
+
+/* Bagian yang dilengkapi: menu sticky */
 .menu {
-  position: sticky; /* menempel di tepi atas saat di-scroll */
+  background: teal;
+  position: sticky;
   top: 0;
-  z-index: 10; /* selalu berada di layer paling depan */
-  background: #008b8b;
+  z-index: 1;
+  padding: 10px 24px;
 }
+
 .menu a {
-  display: inline-block;
-  padding: 10px 14px;
   color: white;
-  font-size: 13px;
   text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-right: 24px;
 }
+
 .menu a:hover {
-  background: #006b6b;
+  color: #e1e1e1;
 }
+
 .video-container {
   position: relative;
   z-index: -1;
   top: 0px;
 }
+
 .video-container iframe {
   width: 100%;
   height: 90vh;
 }
+
 .content {
   padding: 0px 24px;
   text-align: justify;
